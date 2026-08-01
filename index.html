@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cyber Grade System</title>
+
+<link rel="stylesheet" href="style.css">
+
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+
+</head>
+
+
+<body>
+
+
+<div class="background">
+
+<div class="grid"></div>
+
+</div>
+
+
+
+
+<div class="container">
+
+
+
+<!-- HEADER -->
+
+<header class="hero">
+
+
+<div class="logo">
+
+⚡ CYBER GRADE SYSTEM
+
+</div>
+
+
+<p>
+Student Performance Analytics Dashboard
+</p>
+
+
+</header>
+
+
+
+
+
+
+<!-- DASHBOARD -->
+
+<section class="dashboard">
+
+
+<div class="floating-card">
+
+<h2 id="studentCount">
+0
+</h2>
+
+<p>
+TOTAL STUDENTS
+</p>
+
+</div>
+
+
+
+<div class="floating-card">
+
+<h2 id="passedCount">
+0
+</h2>
+
+<p>
+PASSED
+</p>
+
+</div>
+
+
+
+<div class="floating-card">
+
+<h2 id="failedCount">
+0
+</h2>
+
+<p>
+FAILED
+</p>
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- STUDENT FORM -->
+
+<section class="panel">
+
+
+<h2>
+👤 STUDENT INFORMATION
+</h2>
+
+
+
+
+<form id="studentForm">
+
+
+
+
+
+<div class="input-grid">
+
+
+
+<!-- NAME -->
+
+<input
+
+type="text"
+
+id="name"
+
+placeholder="Student Name"
+
+required
+
+>
+
+
+
+
+<!-- COURSE -->
+
+
+<select id="course" required>
+
+
+<option value="">
+
+Select Course
+
+</option>
+
+
+<option value="BSIT">
+
+BSIT
+
+</option>
+
+
+<option value="BSCS">
+
+BSCS
+
+</option>
+
+
+<option value="BSBA">
+
+BSBA
+
+</option>
+
+
+<option value="BSED">
+
+BSED
+
+</option>
+
+
+<option value="BEED">
+
+BEED
+
+</option>
+
+
+</select>
+
+
+
+
+
+
+
+<!-- SECTION -->
+
+
+<select id="section" required>
+
+
+<option value="">
+
+Select Section
+
+</option>
+
+
+</select>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- SEARCH -->
+
+<div class="search-area">
+
+
+<input
+
+type="text"
+
+id="search"
+
+placeholder="🔍 Search Student Record..."
+
+>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- GRADES -->
+
+<h2 class="grade-title">
+
+📊 GRADE COMPONENTS
+
+</h2>
+
+
+
+
+<div class="grade-grid">
+
+
+
+
+
+<div>
+
+
+<label>
+
+Quiz (20%)
+
+</label>
+
+
+<input
+
+type="number"
+
+id="quiz"
+
+min="0"
+
+max="100"
+
+placeholder="0 - 100"
+
+required
+
+>
+
+
+</div>
+
+
+
+
+
+
+
+<div>
+
+
+<label>
+
+Laboratory (30%)
+
+</label>
+
+
+<input
+
+type="number"
+
+id="lab"
+
+min="0"
+
+max="100"
+
+placeholder="0 - 100"
+
+required
+
+>
+
+
+</div>
+
+
+
+
+
+
+
+<div>
+
+
+<label>
+
+Assignment (10%)
+
+</label>
+
+
+<input
+
+type="number"
+
+id="assignment"
+
+min="0"
+
+max="100"
+
+placeholder="0 - 100"
+
+required
+
+>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div>
+
+
+<label>
+
+Attendance (10%)
+
+</label>
+
+
+<input
+
+type="number"
+
+id="attendance"
+
+min="0"
+
+max="100"
+
+placeholder="0 - 100"
+
+required
+
+>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="exam-box">
+
+
+<label>
+
+Major Exam (30%)
+
+</label>
+
+
+<input
+
+type="number"
+
+id="exam"
+
+min="0"
+
+max="100"
+
+placeholder="0 - 100"
+
+required
+
+>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<button class="save-btn" type="submit">
+
+
+⚡ SAVE STUDENT RECORD
+
+
+</button>
+
+
+
+
+
+
+</form>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- DATABASE -->
+
+
+<section class="panel">
+
+
+
+<h2>
+
+💾 STUDENT DATABASE
+
+</h2>
+
+
+
+
+<div class="table-container">
+
+
+
+<table>
+
+
+
+<thead>
+
+
+<tr>
+
+
+<th>
+
+NAME
+
+</th>
+
+
+<th>
+
+COURSE
+
+</th>
+
+
+<th>
+
+SECTION
+
+</th>
+
+
+<th>
+
+FINAL GRADE
+
+</th>
+
+
+<th>
+
+STATUS
+
+</th>
+
+
+<th>
+
+DATE
+
+</th>
+
+
+<th>
+
+ACTION
+
+</th>
+
+
+
+</tr>
+
+
+</thead>
+
+
+
+
+
+<tbody id="tableBody">
+
+
+</tbody>
+
+
+
+
+</table>
+
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+<script type="module" src="firebase.js"></script>
+
+<script type="module" src="script.js"></script>
+
+
+
+
+</body>
+
+</html>
